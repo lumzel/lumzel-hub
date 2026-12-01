@@ -1136,6 +1136,26 @@
           "name": "youtube-upload",
           "repo": "dreammis/social-auto-upload",
           "path": "skills/youtube-upload"
+        },
+        {
+          "name": "maitian-publish",
+          "repo": "CzzzzzzJ/mdldm-maitian",
+          "path": "skills/maitian-publish"
+        },
+        {
+          "name": "opencli-usage",
+          "repo": "jackwener/OpenCLI",
+          "path": "skills/opencli-usage"
+        },
+        {
+          "name": "opencli-browser",
+          "repo": "jackwener/OpenCLI",
+          "path": "skills/opencli-browser"
+        },
+        {
+          "name": "smart-search",
+          "repo": "jackwener/OpenCLI",
+          "path": "skills/smart-search"
         }
       ]
     },
@@ -1608,7 +1628,7 @@
     },
     "dreammis/social-auto-upload": {
       "branch": "main",
-      "sha": "3847fff01f5434a8a32829833163cd6723cabc59"
+      "sha": "ea113097bd14956975129f0008ecccd221d02218"
     },
     "op7418/guizang-product-video-skill": {
       "branch": "main",
@@ -1697,6 +1717,14 @@
     "aliyun/alibabacloud-aiops-skills": {
       "branch": "master",
       "sha": "2a39333d93281c63cec3641c71ede5fbd6809027"
+    },
+    "CzzzzzzJ/mdldm-maitian": {
+      "branch": "main",
+      "sha": "174a084000f15da91f4a5cdf071db52051cd6ebb"
+    },
+    "jackwener/OpenCLI": {
+      "branch": "main",
+      "sha": "9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8"
     }
   }
 }
