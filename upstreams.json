@@ -834,7 +834,14 @@
       "skills": {
         "mode": "dir",
         "path": "skills"
-      }
+      },
+      "license": {
+        "source": "LICENSE"
+      },
+      "preserve": [
+        "rules",
+        "AGENTS.md"
+      ]
     },
     {
       "id": "plannotator",
@@ -1725,6 +1732,10 @@
     "jackwener/OpenCLI": {
       "branch": "main",
       "sha": "9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8"
+    },
+    "elementalsouls/Claude-BugHunter": {
+      "branch": "main",
+      "sha": "841096dfd1a3f470ff35f51648a74cc75f140f9a"
     }
   }
 }

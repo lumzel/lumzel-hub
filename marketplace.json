@@ -406,25 +406,26 @@
       "id": "claude-bughunter",
       "name": "Claude BugHunter",
       "icon": "🪲",
-      "description": "Bug hunting and external red-team skill bundle covering vulnerability classes, disclosed-report patterns, and enterprise attack matrices.",
+      "description": "Full 6-phase bug hunting and external red-team suite: 85 skills covering 58 vulnerability classes, 681 disclosed-report patterns, enterprise attack matrices, 7-Question Gate validation, and evidence hygiene.",
       "i18n": {
         "en": {
           "name": "Claude BugHunter",
-          "description": "Bug hunting and external red-team skill bundle covering vulnerability classes, disclosed-report patterns, and enterprise attack matrices."
+          "description": "Full 6-phase bug hunting and external red-team suite: 85 skills covering 58 vulnerability classes, 681 disclosed-report patterns, enterprise attack matrices, 7-Question Gate validation, and evidence hygiene."
         },
         "zh-CN": {
           "name": "Claude BugHunter 安全挖掘套件",
-          "description": "漏洞挖掘与红队安全技能包：覆盖常见漏洞类型、公开漏洞报告模式与企业级攻击矩阵。"
+          "description": "完整 6 阶段漏洞挖掘与外部红队套件：含 85 个技能，覆盖 58 类漏洞挖掘模式、681 份公开漏洞报告范式、企业级外网攻击矩阵、七问验证门禁与证据脱敏规范。"
         }
       },
       "category": "Security",
       "author": "elementalsouls",
       "homepage": "https://github.com/elementalsouls/Claude-BugHunter",
       "counts": {
-        "skills": 83
+        "skills": 85,
+        "rules": 2
       },
       "source": "./loadouts/claude-bughunter",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "plannotator",
