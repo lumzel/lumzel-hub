@@ -1510,6 +1510,26 @@
         "rules",
         "hooks"
       ]
+    },
+    {
+      "id": "forma",
+      "mode": "curated",
+      "keepSkillOrder": true,
+      "skills": [
+        {
+          "name": "forma",
+          "repo": "wrong-nebula/forma",
+          "skillFile": "SKILL.md"
+        }
+      ],
+      "license": {
+        "repo": "wrong-nebula/forma",
+        "source": "LICENSE"
+      },
+      "preserve": [
+        "AGENTS.md",
+        "mcp"
+      ]
     }
   ],
   "repos": {
@@ -1736,6 +1756,10 @@
     "elementalsouls/Claude-BugHunter": {
       "branch": "main",
       "sha": "841096dfd1a3f470ff35f51648a74cc75f140f9a"
+    },
+    "wrong-nebula/forma": {
+      "branch": "main",
+      "sha": "20fd619dc243f4e904d3c71c2d15c256ec667dbd"
     }
   }
 }

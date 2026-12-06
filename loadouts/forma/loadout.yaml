@@ -1,0 +1,23 @@
+id: forma
+name: Forma 3D Modeling
+icon: 🧊
+category: Design
+description: 'Headless 3D parametric B-rep/polyhedral modeling powered by Forma (wrong-nebula/forma): zero-install WASM MCP server (forma-3d-mcp), Forma-Pipe skill, strict watertight CSG verification, assembly craftsmanship lint, 4-view studio PNG renders, dimensioned SVG blueprints, and .glb/.3mf/.step/.stl export.'
+i18n:
+  en:
+    name: Forma 3D Modeling
+    description: 'Headless 3D parametric B-rep/polyhedral modeling powered by Forma (wrong-nebula/forma): zero-install WASM MCP server (forma-3d-mcp), Forma-Pipe skill, strict watertight CSG verification, assembly craftsmanship lint, 4-view studio PNG renders, dimensioned SVG blueprints, and .glb/.3mf/.step/.stl export.'
+  zh-CN:
+    name: Forma 3D 建模
+    description: '基于 Forma（wrong-nebula/forma）的无头 3D 参数化建模套件：接入零安装 WASM MCP 服务（forma-3d-mcp）与 Forma-Pipe 技能，支持严格水密 CSG 布尔校验、装配工艺 Lint 检测、4 视图工作室 PNG 渲染、带标注 SVG 工程蓝图及 .glb/.3mf/.step/.stl 导出，并联动 Lumzel 右侧预览卡即时查看。'
+author: wrong-nebula
+homepage: https://github.com/wrong-nebula/forma
+skills:
+- forma
+agents: {}
+mcp:
+- forma
+hooks: []
+rules: []
+plugins: []
+env: {}

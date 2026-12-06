@@ -1,0 +1,9 @@
+{
+  "command": "npx",
+  "args": [
+    "-y",
+    "-p",
+    "forma-3d",
+    "forma-3d-mcp"
+  ]
+}
