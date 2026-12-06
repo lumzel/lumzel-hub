@@ -27,6 +27,7 @@ A single repository can host both **Loadouts** (complete Agent persona + instruc
 | `lemo-opuscar` | `Design` | 🎬 Lemo-Opuscar | [`lemomo-ai/lemo-opuscar`](https://github.com/lemomo-ai/lemo-opuscar) | Code-rendered film directing skill (99 styles + custom), `opuscar-*` directing/technique/style rules, Kokoro TTS & audio synthesis env vars |
 | `bama` | `Engineering` | 🖥️ BAMA (Build Any Mac App) | [`daveebbelaar/bama`](https://github.com/daveebbelaar/bama) | 21 Stage-Ordered Skills (`start`, `plan`, `design`, `code`, `ship`) for native macOS / Swift / SwiftUI app research, cloning, scaffolding, Liquid Glass design, performance & testing |
 | `claude-bughunter` | `Security` | 🪲 Claude BugHunter | [`elementalsouls/Claude-BugHunter`](https://github.com/elementalsouls/Claude-BugHunter) | 85 Bug-Hunting & External Red-Team Skills (58 `hunt-*` vuln-class skills, enterprise platform matrices, recon/OSINT, 7-Question Gate validation & reporting) + Scope/Authorization & Validation/Hygiene Rules |
+| `ai-agent-7-kit` | `Workflow` | 🧭 AI Agent 7-Kit Engineering Workflow | Hub-Maintained (`monlor`) | 8 Engineering Skills (`seven-kit-workflow` + templates, `maintain-lessons`, `writing-for-agents`, `skill-creator`, `verification-before-completion`, `code-review`, `humanizer`, `humanizer-zh`), `independent-critic` Subagent, `seven-kit-guardrails` Rule |
 
 ## Included Decks
 

@@ -862,6 +862,31 @@
       },
       "source": "./loadouts/alibaba-cloud-observability",
       "version": "2.0.0"
+    },
+    {
+      "id": "ai-agent-7-kit",
+      "name": "AI Agent 7-Kit Engineering Workflow",
+      "icon": "🧭",
+      "description": "Disciplined 7-kit AI engineering workflow: 5-section briefs with pre-work clarification (max 5 questions), plain-text Markdown memory (voice.md & lesson.md), repeatable Skills, 4-item binary Yes/No eval-checklist.md with single-variable iteration, aesthetic final gate, independent subsession adversarial review, and MCP + scheduled routine briefings.",
+      "i18n": {
+        "en": {
+          "name": "AI Agent 7-Kit Engineering Workflow",
+          "description": "Disciplined 7-kit AI engineering workflow: 5-section briefs with pre-work clarification (max 5 questions), plain-text Markdown memory (voice.md & lesson.md), repeatable Skills, 4-item binary Yes/No eval-checklist.md with single-variable iteration, aesthetic final gate, independent subsession adversarial review, and MCP + scheduled routine briefings."
+        },
+        "zh-CN": {
+          "name": "AI Agent 7件套工程预设",
+          "description": "高确定性 AI Agent 7件套工程工作流：5段式 Brief 派活与动手前最多5问反问、纯文本 Markdown 记忆（voice.md / lesson.md）、Skills 固化重复流程、4条 Yes/No 二元验收单 eval-checklist.md 与每次只改1处小点迭代、审美终审底线、独立子会话挑刺审稿，以及 MCP 工具接入与定时例行简报。"
+        }
+      },
+      "category": "Workflow",
+      "author": "monlor",
+      "counts": {
+        "skills": 8,
+        "agents": 1,
+        "rules": 1
+      },
+      "source": "./loadouts/ai-agent-7-kit",
+      "version": "1.0.0"
     }
   ],
   "decks": [
