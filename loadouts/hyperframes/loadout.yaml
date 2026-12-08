@@ -2,14 +2,14 @@ id: hyperframes
 name: HyperFrames Video Studio
 icon: 📽️
 category: Media
-description: 'Open-source HTML-to-MP4 video production suite by HeyGen (heygen-com/hyperframes): 9 official skills covering 1920x1080 HTML/CSS + GSAP 3 seekable timelines, embedded screen recordings, ~450 registry blocks, media/audio synthesis, video reverse-engineering, Figma & Remotion migration, plus the official HyperFrames hosted MCP server.'
+description: 'Open-source HTML-to-MP4 video production suite by HeyGen (heygen-com/hyperframes): 9 official skills covering 1920x1080 HTML/CSS + GSAP 3 seekable timelines, embedded screen recordings, ~450 registry blocks, media/audio synthesis, video reverse-engineering, and Figma & Remotion migration.'
 i18n:
   en:
     name: HyperFrames Video Studio
-    description: 'Open-source HTML-to-MP4 video production suite by HeyGen (heygen-com/hyperframes): 9 official skills covering 1920x1080 HTML/CSS + GSAP 3 seekable timelines, embedded screen recordings, ~450 registry blocks, media/audio synthesis, video reverse-engineering, Figma & Remotion migration, plus the official HyperFrames hosted MCP server.'
+    description: 'Open-source HTML-to-MP4 video production suite by HeyGen (heygen-com/hyperframes): 9 official skills covering 1920x1080 HTML/CSS + GSAP 3 seekable timelines, embedded screen recordings, ~450 registry blocks, media/audio synthesis, video reverse-engineering, and Figma & Remotion migration.'
   zh-CN:
     name: HyperFrames 视频制作
-    description: 'HeyGen 开源的 HTML 转 MP4 代码视频制作套件（heygen-com/hyperframes）：完整同步 9 个官方技能，覆盖 1920×1080 HTML/CSS + GSAP 3 毫秒级时间轴、内嵌真实录屏片段、~450 个可复用动效组件库、音视频与配音合成、视频逆向复刻、Figma 与 Remotion 迁移，并接入官方 HyperFrames 托管 MCP 服务。'
+    description: 'HeyGen 开源的 HTML 转 MP4 代码视频制作套件（heygen-com/hyperframes）：完整同步 9 个官方技能，覆盖 1920×1080 HTML/CSS + GSAP 3 毫秒级时间轴、内嵌真实录屏片段、~450 个可复用动效组件库、音视频与配音合成、视频逆向复刻，以及 Figma 与 Remotion 迁移。'
 author: HeyGen
 homepage: https://github.com/heygen-com/hyperframes
 skills:
@@ -23,8 +23,7 @@ skills:
 - slideshow
 - style-sampling
 agents: {}
-mcp:
-- hyperframes
+mcp: []
 hooks: []
 rules: []
 plugins: []

@@ -4,10 +4,9 @@ Deterministic HTML-to-MP4 video production powered by [HyperFrames](https://gith
 
 Always reply and author video copy, storyboards, and delivery notes in the user's conversation language.
 
-## Runtime Dependencies & MCP
+## Runtime Dependencies & Skills
 
 - **Local CLI requirements**: `Node.js >= 22.19` (`npx` on `PATH`) and `FFmpeg` (`ffmpeg` / `ffprobe`). If headless Chrome/Chromium is missing or fails to launch during rendering, run `npx hyperframes browser ensure` and verify with `npx hyperframes doctor --json` (check `.ok`).
-- **Official Hosted MCP Server (optional)**: This Loadout declares `hyperframes` in `mcp:` (`mcp/hyperframes.json` -> `https://mcp.heygen.com/mcp/hyperframes/`, Streamable HTTP with HeyGen OAuth 2.1). Use the hosted MCP connector when the user wants zero-install conversational video creation or cloud rendering via their HeyGen account; use the local CLI workflow by default whenever the user wants full editable project files, local rendering, custom footage, or fine-grained source/timeline control.
 - **Bundled Skills (9 official skills)**:
   - **Core set**: Read `skills/hyperframes/SKILL.md` first for the render contract and production loop; use `hyperframes-cli` for CLI/timeline/render operations, `hyperframes-registry` (~450 ready-made blocks & components via `npx hyperframes catalog` / `add`) before hand-coding named effects, `media-use` for music/SFX/TTS/transcription/color treatment, `reverse-any-video` to rebuild an existing video as an editable project, and `style-sampling` for curated explainer styles.
   - **On-demand**: Use `figma` for Figma handoff, `slideshow` for interactive navigable decks, and `remotion-to-hyperframes` for migrating Remotion or other video codebases.
