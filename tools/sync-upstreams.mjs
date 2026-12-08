@@ -231,7 +231,7 @@ async function git(args, cwd = ROOT) {
   const { stdout } = await execFileAsync('git', args, {
     cwd,
     maxBuffer: 32 * 1024 * 1024,
-    env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
+    env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_LFS_SKIP_SMUDGE: '1' },
   });
   return stdout;
 }
@@ -309,11 +309,13 @@ async function cloneUpstream(repo, branch, sparsePaths, scratchRoot) {
   const dest = path.join(scratchRoot, slug);
   const url = `https://github.com/${repo}.git`;
 
+  const noLfsFlags = ['-c', 'filter.lfs.smudge=', '-c', 'filter.lfs.process=', '-c', 'filter.lfs.required=false'];
+
   await withRetry(`clone ${repo}@${branch}`, async () => {
     fs.rmSync(dest, { recursive: true, force: true });
     if (sparsePaths && sparsePaths.length > 0) {
       await git(
-        ['clone', '--depth', '1', '--filter=blob:none', '--no-checkout', '--branch', branch, url, dest],
+        [...noLfsFlags, 'clone', '--depth', '1', '--filter=blob:none', '--no-checkout', '--branch', branch, url, dest],
         scratchRoot,
       );
       await git(['sparse-checkout', 'init', '--no-cone'], dest);
@@ -322,9 +324,9 @@ async function cloneUpstream(repo, branch, sparsePaths, scratchRoot) {
         return `/${clean}`;
       });
       await git(['sparse-checkout', 'set', '--no-cone', ...patterns], dest);
-      await git(['checkout'], dest);
+      await git([...noLfsFlags, 'checkout'], dest);
     } else {
-      await git(['clone', '--depth', '1', '--filter=blob:none', '--branch', branch, url, dest], scratchRoot);
+      await git([...noLfsFlags, 'clone', '--depth', '1', '--filter=blob:none', '--branch', branch, url, dest], scratchRoot);
     }
   });
   return dest;

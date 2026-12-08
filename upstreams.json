@@ -1530,6 +1530,22 @@
         "AGENTS.md",
         "mcp"
       ]
+    },
+    {
+      "id": "hyperframes",
+      "mode": "suite",
+      "repo": "heygen-com/hyperframes",
+      "skills": {
+        "mode": "dir",
+        "path": "skills"
+      },
+      "license": {
+        "source": "LICENSE"
+      },
+      "preserve": [
+        "AGENTS.md",
+        "mcp"
+      ]
     }
   ],
   "repos": {
@@ -1760,6 +1776,10 @@
     "wrong-nebula/forma": {
       "branch": "main",
       "sha": "20fd619dc243f4e904d3c71c2d15c256ec667dbd"
+    },
+    "heygen-com/hyperframes": {
+      "branch": "main",
+      "sha": "0f0263712d4f5318db251eb34461d4d13033dcd5"
     }
   }
 }

@@ -29,6 +29,7 @@ A single repository can host both **Loadouts** (complete Agent persona + instruc
 | `claude-bughunter` | `Security` | 🪲 Claude BugHunter | [`elementalsouls/Claude-BugHunter`](https://github.com/elementalsouls/Claude-BugHunter) | 85 Bug-Hunting & External Red-Team Skills (58 `hunt-*` vuln-class skills, enterprise platform matrices, recon/OSINT, 7-Question Gate validation & reporting) + Scope/Authorization & Validation/Hygiene Rules |
 | `ai-agent-7-kit` | `Workflow` | 🧭 AI Agent 7-Kit Engineering Workflow | Hub-Maintained (`monlor`) | 8 Engineering Skills (`seven-kit-workflow` + templates, `maintain-lessons`, `writing-for-agents`, `skill-creator`, `verification-before-completion`, `code-review`, `humanizer`, `humanizer-zh`), `independent-critic` Subagent, `seven-kit-guardrails` Rule |
 | `forma` | `Design` | 🧊 Forma 3D Modeling | [`wrong-nebula/forma`](https://github.com/wrong-nebula/forma) | `forma` Parametric 3D Modeling Skill (`Forma-Pipe`, strict watertight CSG, assembly lint, 4-view PNG/SVG & `.glb`/`.3mf`/`.step`/`.stl` export) + zero-install WASM `forma` MCP Server (`npx -y -p forma-3d forma-3d-mcp`) |
+| `hyperframes` | `Media` | 📽️ HyperFrames Video Studio | [`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes) | 9 Official Skills (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`, `figma`, `slideshow`, `remotion-to-hyperframes`) for 1920×1080 HTML/CSS + GSAP 3 deterministic MP4 rendering + official hosted `hyperframes` MCP Server |
 
 ## Included Decks
 
