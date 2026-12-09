@@ -1,17 +1,19 @@
 // lumzel:html-deck#sdk lumzel:html-deck#sdk-ctx lumzel:html-deck#msg-wire
-// Deck 2.0 SDK. Runs inside the sandboxed Deck iframe, which has no Tauri access: every call is one
-// postMessage {v:1, id, op, args} to the host bridge and one reply {id, ok, result | error}, plus
-// host push events {event: 'agent.state' | 'agent.event', ...}.
+// Deck 2.0 SDK. Runs inside the sandboxed Deck iframe, which has no Tauri access: every call is a
+// JSON-RPC 2.0 request {jsonrpc:'2.0', id, method, params} to the host bridge with one reply
+// {jsonrpc:'2.0', id, result | error}, plus host push notifications {jsonrpc:'2.0', method, params}.
 (function (window) {
   'use strict';
   var pending = {};
   var seq = 0;
+  var lastKnownTheme = null;
   var inflightRuns = {};
   var tokenButtons = {};
   var stateListeners = [];
   var defaultsListeners = [];
   var paramsListeners = [];
   var themeListeners = [];
+  var mcpHostContextListeners = [];
   var eventSubscribers = {};
   var workflowSubscribers = {};
   var UPLOAD_CHUNK_BYTES = 512 * 1024;
@@ -55,77 +57,153 @@
     }
   }
 
-  function handlePushEvent(msg) {
-    if (msg.event === 'theme.tokens') {
-      if (msg.theme) applyTheme(msg.theme);
-      applyThemeTokens(msg.tokens, msg.presetId);
-      return;
+  function applyHostContext(params) {
+    if (!params || typeof params !== 'object') return null;
+    var nextTheme = params.theme ? applyTheme(params.theme) : null;
+    var variables = params.styles && typeof params.styles === 'object' ? params.styles.variables : null;
+    if (variables && typeof variables === 'object') {
+      var filtered = {};
+      var keys = Object.keys(variables);
+      for (var i = 0; i < keys.length; i++) {
+        var key = keys[i];
+        if (key.indexOf('--') === 0 && typeof variables[key] === 'string') {
+          filtered[key] = variables[key];
+        }
+      }
+      applyThemeTokens(filtered, params.presetId);
+    } else if (params.presetId) {
+      applyThemeTokens(null, params.presetId);
     }
-    if (msg.event === 'theme.changed') {
-      var nextTheme = applyTheme(msg.theme);
-      if (!nextTheme) return;
-      for (var t = 0; t < themeListeners.length; t++) {
+    return nextTheme;
+  }
+
+  function handleNotification(method, params) {
+    var payload = params && typeof params === 'object' ? params : {};
+    if (method === 'ui/notifications/host-context-changed') {
+      var nextTheme = applyHostContext(payload);
+      if (nextTheme && nextTheme !== lastKnownTheme) {
+        lastKnownTheme = nextTheme;
+        for (var t = 0; t < themeListeners.length; t++) {
+          try {
+            themeListeners[t](nextTheme);
+          } catch (errTheme) {
+            report(errTheme && errTheme.message ? errTheme.message : errTheme, errTheme && errTheme.stack);
+          }
+        }
+      }
+      for (var m = 0; m < mcpHostContextListeners.length; m++) {
         try {
-          themeListeners[t](nextTheme);
-        } catch (errTheme) {
-          report(errTheme && errTheme.message ? errTheme.message : errTheme, errTheme && errTheme.stack);
+          mcpHostContextListeners[m](payload);
+        } catch (errMcp) {
+          report(errMcp && errMcp.message ? errMcp.message : errMcp, errMcp && errMcp.stack);
         }
       }
       return;
     }
-    if (msg.event === 'agent.state') {
-      if (msg.runToken && tokenButtons[msg.runToken]) {
-        var btn = tokenButtons[msg.runToken];
-        if (msg.sessionId) btn.setAttribute('data-deck-session-id', String(msg.sessionId));
-        if (msg.state) btn.setAttribute('data-deck-state', String(msg.state));
-        emitDomEvent(btn, 'deck:state', msg);
+    if (method === 'deck/notifications/agent.state') {
+      if (payload.runToken && tokenButtons[payload.runToken]) {
+        var btn = tokenButtons[payload.runToken];
+        if (payload.sessionId) btn.setAttribute('data-deck-session-id', String(payload.sessionId));
+        if (payload.state) btn.setAttribute('data-deck-state', String(payload.state));
+        emitDomEvent(btn, 'deck:state', payload);
       }
       for (var i = 0; i < stateListeners.length; i++) {
         try {
-          stateListeners[i](msg);
+          stateListeners[i](payload);
         } catch (err) {
           report(err && err.message ? err.message : err, err && err.stack);
         }
       }
       return;
     }
-    if (msg.event === 'agent.defaults') {
+    if (method === 'deck/notifications/agent.defaults') {
       for (var d = 0; d < defaultsListeners.length; d++) {
         try {
-          defaultsListeners[d](msg);
+          defaultsListeners[d](payload);
         } catch (err4) {
           report(err4 && err4.message ? err4.message : err4, err4 && err4.stack);
         }
       }
       return;
     }
-    if (msg.event === 'params.changed') {
+    if (method === 'deck/notifications/params.changed') {
       for (var p = 0; p < paramsListeners.length; p++) {
         try {
-          paramsListeners[p](msg.state || msg);
+          paramsListeners[p](payload.state || payload);
         } catch (err5) {
           report(err5 && err5.message ? err5.message : err5, err5 && err5.stack);
         }
       }
       return;
     }
-    if (msg.event === 'agent.event') {
-      var sid = msg.sessionId ? String(msg.sessionId) : '';
+    if (method === 'deck/notifications/agent.event') {
+      var sid = payload.sessionId ? String(payload.sessionId) : '';
       var targets = [];
       if (sid && eventSubscribers[sid]) targets = targets.concat(eventSubscribers[sid]);
       if (eventSubscribers['*']) targets = targets.concat(eventSubscribers['*']);
       for (var j = 0; j < targets.length; j++) {
         try {
-          targets[j](msg);
+          targets[j](payload);
         } catch (err2) {
           report(err2 && err2.message ? err2.message : err2, err2 && err2.stack);
         }
       }
       return;
     }
-    if (msg.event === 'host.edit') {
-      var action = msg.action === 'redo' ? 'redo' : 'undo';
+    if (method === 'deck/notifications/host.edit') {
+      var action = payload.action === 'redo' ? 'redo' : payload.action === 'selectAll' ? 'selectAll' : 'undo';
+      var useCtrl =
+        payload.primaryModifier === 'ctrl'
+          ? true
+          : payload.primaryModifier === 'meta'
+            ? false
+            : !(
+                typeof navigator !== 'undefined' &&
+                /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '')
+              );
       var activeEl = window.document && window.document.activeElement;
+      if (action === 'selectAll') {
+        if (
+          activeEl &&
+          (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA') &&
+          typeof activeEl.select === 'function'
+        ) {
+          try {
+            activeEl.select();
+          } catch {
+            // Ignore selection failures.
+          }
+          return;
+        }
+        try {
+          if (window.document && typeof window.document.execCommand === 'function') {
+            window.document.execCommand('selectAll');
+            return;
+          }
+        } catch {
+          // Ignore execCommand failures.
+        }
+        var selectTarget = activeEl || (window.document && window.document.body) || window;
+        if (
+          selectTarget &&
+          typeof selectTarget.dispatchEvent === 'function' &&
+          typeof window.KeyboardEvent === 'function'
+        ) {
+          selectTarget.dispatchEvent(
+            new window.KeyboardEvent('keydown', {
+              key: 'a',
+              code: 'KeyA',
+              keyCode: 65,
+              which: 65,
+              metaKey: !useCtrl,
+              ctrlKey: useCtrl,
+              bubbles: true,
+              cancelable: true,
+            }),
+          );
+        }
+        return;
+      }
       if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.isContentEditable)) {
         try {
           window.document.execCommand(action);
@@ -142,7 +220,8 @@
             code: 'KeyZ',
             keyCode: 90,
             which: 90,
-            metaKey: true,
+            metaKey: !useCtrl,
+            ctrlKey: useCtrl,
             shiftKey: action === 'redo',
             bubbles: true,
             cancelable: true,
@@ -151,14 +230,14 @@
       }
       return;
     }
-    if (msg.event === 'workflow.event') {
-      var rid = msg.runId ? String(msg.runId) : '';
+    if (method === 'deck/notifications/workflow.event') {
+      var rid = payload.runId ? String(payload.runId) : '';
       var wfTargets = [];
       if (rid && workflowSubscribers[rid]) wfTargets = wfTargets.concat(workflowSubscribers[rid]);
       if (workflowSubscribers['*']) wfTargets = wfTargets.concat(workflowSubscribers['*']);
       for (var k = 0; k < wfTargets.length; k++) {
         try {
-          wfTargets[k](msg);
+          wfTargets[k](payload);
         } catch (err3) {
           report(err3 && err3.message ? err3.message : err3, err3 && err3.stack);
         }
@@ -168,37 +247,53 @@
 
   window.addEventListener('message', function (event) {
     var reply = event.data;
-    if (event.source !== window.parent || !reply || typeof reply !== 'object') return;
-    if (typeof reply.event === 'string') {
-      handlePushEvent(reply);
+    if (event.source !== window.parent || !reply || typeof reply !== 'object' || reply.jsonrpc !== '2.0') return;
+    if (typeof reply.method === 'string') {
+      handleNotification(reply.method, reply.params);
       return;
     }
-    if (typeof reply.id !== 'string') return;
-    var waiting = pending[reply.id];
+    if (reply.id === undefined || reply.id === null) return;
+    var key = String(reply.id);
+    var waiting = pending[key];
     if (!waiting) return;
-    delete pending[reply.id];
-    if (reply.ok) waiting.resolve(reply.result);
-    else waiting.reject(new Error(typeof reply.error === 'string' ? reply.error : 'Deck call failed'));
+    delete pending[key];
+    if (reply.error && typeof reply.error === 'object') {
+      waiting.reject(new Error(typeof reply.error.message === 'string' ? reply.error.message : 'Deck call failed'));
+    } else {
+      waiting.resolve(reply.result);
+    }
   });
 
-  function call(op, args) {
+  function rpcCall(method, params) {
     return new Promise(function (resolve, reject) {
       var id = 'c' + ++seq;
       pending[id] = { resolve: resolve, reject: reject };
-      window.parent.postMessage({ v: 1, id: id, op: op, args: args || {} }, '*');
+      window.parent.postMessage({ jsonrpc: '2.0', id: id, method: method, params: params || {} }, '*');
     });
   }
 
+  function rpcNotify(method, params) {
+    window.parent.postMessage({ jsonrpc: '2.0', method: method, params: params || {} }, '*');
+  }
+
+  function subscribeMcpHostContextChanged(cb) {
+    if (typeof cb !== 'function') throw new Error('mcp.onHostContextChanged expects a callback');
+    mcpHostContextListeners.push(cb);
+    return function unsubscribe() {
+      var idx = mcpHostContextListeners.indexOf(cb);
+      if (idx >= 0) mcpHostContextListeners.splice(idx, 1);
+    };
+  }
+
+  function call(op, args) {
+    return rpcCall('deck/' + op, args);
+  }
+
   function report(message, stack) {
-    window.parent.postMessage(
-      {
-        v: 1,
-        id: 'e' + ++seq,
-        op: 'deck.error',
-        args: { message: String(message), stack: stack ? String(stack) : '' },
-      },
-      '*',
-    );
+    rpcNotify('deck/notifications/error', {
+      message: String(message),
+      stack: stack ? String(stack) : '',
+    });
   }
 
   window.addEventListener('error', function (event) {
@@ -437,7 +532,10 @@
   window.deck = {
     context: function () {
       return call('ui.context').then(function (ctx) {
-        if (ctx && ctx.theme) applyTheme(ctx.theme);
+        if (ctx && ctx.theme) {
+          var applied = applyTheme(ctx.theme);
+          if (applied) lastKnownTheme = applied;
+        }
         if (ctx && (ctx.themeTokens || ctx.themePreset)) {
           applyThemeTokens(ctx.themeTokens, ctx.themePreset);
         }
@@ -788,6 +886,43 @@
       },
       subscribe: subscribeWorkflowEvents,
       onEvent: subscribeWorkflowEvents,
+    },
+    // Standard MCP Apps (JSON-RPC 2.0 `ui/*`) client adapter sharing the unified JSON-RPC 2.0 wire.
+    mcp: {
+      initialize: function (params) {
+        var req = params && typeof params === 'object' ? params : {};
+        return rpcCall('ui/initialize', {
+          protocolVersion: typeof req.protocolVersion === 'string' ? req.protocolVersion : '2025-11-25',
+          appInfo:
+            req.appInfo && typeof req.appInfo === 'object' ? req.appInfo : { name: 'Lumzel Deck', version: '1.0.0' },
+          appCapabilities: req.appCapabilities && typeof req.appCapabilities === 'object' ? req.appCapabilities : {},
+        }).then(function (result) {
+          if (result && result.hostContext) {
+            var applied = applyHostContext(result.hostContext);
+            if (applied) lastKnownTheme = applied;
+          }
+          return result;
+        });
+      },
+      sendMessage: function (text) {
+        var body = text == null ? '' : String(text);
+        return rpcCall('ui/message', {
+          role: 'user',
+          content: [{ type: 'text', text: body }],
+        });
+      },
+      openLink: function (url) {
+        return rpcCall('ui/open-link', { url: url == null ? '' : String(url) });
+      },
+      notifySizeChanged: function (size) {
+        var payload = {};
+        if (size && typeof size === 'object') {
+          if (typeof size.width === 'number' && isFinite(size.width)) payload.width = size.width;
+          if (typeof size.height === 'number' && isFinite(size.height)) payload.height = size.height;
+        }
+        rpcNotify('ui/notifications/size-changed', payload);
+      },
+      onHostContextChanged: subscribeMcpHostContextChanged,
     },
   };
 

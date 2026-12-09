@@ -157,20 +157,49 @@ const hostPage = (theme, title, locale) => {
   };
   addEventListener('message', event => {
     const message = event.data;
-    if (event.source !== frame.contentWindow || !message || message.v !== 1) return;
-    if (message.op === 'deck.error') return console.error('deck error: ' + message.args.message);
-    const reply = message.op === 'ui.context'
-      ? { ok: true, result: context }
-      : { ok: false, error: 'PermissionDenied: preview' };
-    frame.contentWindow.postMessage({ id: message.id, ...reply }, '*');
-    if (message.op === 'ui.context') {
-      frame.contentWindow.postMessage({
-        event: 'theme.tokens',
-        theme: context.theme,
-        presetId: context.themePreset,
-        tokens: themeTokens,
-      }, '*');
+    if (event.source !== frame.contentWindow || !message || message.jsonrpc !== '2.0') return;
+    if (message.method === 'deck/notifications/error') {
+      return console.error('deck error: ' + (message.params?.message ?? 'Script error'));
     }
+    if (message.method === 'ui/notifications/size-changed') return;
+    if (message.id === undefined || message.id === null) return;
+    if (message.method === 'ui/initialize') {
+      frame.contentWindow.postMessage({
+        jsonrpc: '2.0',
+        id: message.id,
+        result: {
+          protocolVersion: '2025-11-25',
+          hostInfo: { name: 'Lumzel Preview Host', version: '1.0.0' },
+          hostCapabilities: { lumzelDeckSuperset: true },
+          hostContext: {
+            theme: context.theme,
+            presetId: context.themePreset,
+            locale: context.locale,
+            displayMode: 'panel',
+            styles: { variables: themeTokens },
+          },
+        },
+      }, '*');
+      return;
+    }
+    if (message.method === 'deck/ui.context') {
+      frame.contentWindow.postMessage({ jsonrpc: '2.0', id: message.id, result: context }, '*');
+      frame.contentWindow.postMessage({
+        jsonrpc: '2.0',
+        method: 'ui/notifications/host-context-changed',
+        params: {
+          theme: context.theme,
+          presetId: context.themePreset,
+          styles: { variables: themeTokens },
+        },
+      }, '*');
+      return;
+    }
+    frame.contentWindow.postMessage({
+      jsonrpc: '2.0',
+      id: message.id,
+      error: { code: -32001, message: 'PermissionDenied: preview' },
+    }, '*');
   });
   frame.src = new URLSearchParams(location.search).get('src');
 </script>`;
