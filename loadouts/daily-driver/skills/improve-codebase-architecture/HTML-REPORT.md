@@ -1,6 +1,6 @@
 # HTML Report Format (Lumzel-Native Theme & Interactive Preview)
 
-The architectural review is rendered as a single self-contained HTML file in the OS temp directory and opened in Lumzel's built-in file preview. It adapts automatically to Lumzel's live light/dark theme tokens (falling back to `@media (prefers-color-scheme: dark)` when opened standalone) and lets the user pick a candidate directly via `lumzel:html-reply`.
+The architectural review is rendered as a single self-contained HTML file in the OS temp directory and opened in Lumzel's built-in file preview. It adapts automatically to the host's live light/dark theme tokens via **MCP Apps JSON-RPC 2.0** (`ui/initialize` + `ui/notifications/host-context-changed`, falling back to `@media (prefers-color-scheme: dark)` when opened standalone) and lets the user pick a candidate directly via `ui/message`.
 
 Mix **Mermaid** (re-rendered dynamically on theme changes) for graph-shaped dependencies with hand-built semantic-token divs and inline SVGs for editorial visuals (mass diagrams, cross-sections, collapse diagrams).
 
@@ -13,7 +13,6 @@ Mix **Mermaid** (re-rendered dynamically on theme changes) for graph-shaped depe
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="lumzel-theme" content="auto" />
     <title>Architecture review for {{repo name}}</title>
     <style>
       :root {
@@ -138,35 +137,87 @@ Mix **Mermaid** (re-rendered dynamically on theme changes) for graph-shaped depe
       <section id="top-recommendation">...</section>
     </main>
 
-    <!-- Lumzel reply bridge (standalone clipboard fallback) -->
+    <!-- MCP Apps JSON-RPC 2.0 theme + reply bridge (with standalone clipboard fallback) -->
     <script>
       (() => {
-        let hostCanReply = false;
+        const root = document.documentElement;
+        let hostConnected = false;
+        let rpcSeq = 0;
         const pending = new Map();
-        window.addEventListener("message", (event) => {
-          const data = event && event.data;
-          if (!data || typeof data !== "object") return;
-          if (data.type === "lumzel:preview-host-ready" && Array.isArray(data.capabilities)) {
-            hostCanReply = data.capabilities.includes("reply");
+
+        function applyHostContext(ctx) {
+          if (!ctx || typeof ctx !== "object") return;
+          if (ctx.theme === "light" || ctx.theme === "dark") {
+            root.setAttribute("data-theme", ctx.theme);
+            root.style.colorScheme = ctx.theme;
           }
-          if (data.type === "lumzel:html-reply-ack" && data.requestId && pending.has(data.requestId)) {
-            const resolve = pending.get(data.requestId);
-            pending.delete(data.requestId);
+          const vars = ctx.styles && typeof ctx.styles === "object" ? ctx.styles.variables : null;
+          if (vars && typeof vars === "object") {
+            for (const [k, v] of Object.entries(vars)) {
+              if (k.startsWith("--") && typeof v === "string" && v) root.style.setProperty(k, v);
+            }
+          }
+          window.dispatchEvent(new CustomEvent("mcp-theme-change", { detail: ctx }));
+        }
+
+        window.addEventListener("message", (event) => {
+          if (event.source !== window.parent) return;
+          const data = event && event.data;
+          if (!data || typeof data !== "object" || data.jsonrpc !== "2.0") return;
+          if (data.id === "arch-init" && data.result) {
+            hostConnected = true;
+            if (data.result.hostContext) applyHostContext(data.result.hostContext);
+            return;
+          }
+          if (data.method === "ui/notifications/host-context-changed" && data.params) {
+            applyHostContext(data.params);
+            return;
+          }
+          if (data.id && pending.has(data.id)) {
+            const resolve = pending.get(data.id);
+            pending.delete(data.id);
             resolve(data);
           }
         });
+
         if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ type: "lumzel:preview-ping" }, "*");
+          window.parent.postMessage(
+            {
+              jsonrpc: "2.0",
+              id: "arch-init",
+              method: "ui/initialize",
+              params: {
+                protocolVersion: "2025-11-25",
+                appInfo: { name: "architecture-review", version: "1.0.0" },
+                appCapabilities: {},
+              },
+            },
+            "*",
+          );
         }
+
         window.sendToLumzel = async (text, title = document.title) => {
           const payload = String(text || "").trim();
           if (!payload) return { ok: false, status: "empty" };
-          if (hostCanReply && window.parent && window.parent !== window) {
-            const requestId = `req-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-            return new Promise((resolve) => {
-              pending.set(requestId, resolve);
-              window.parent.postMessage({ type: "lumzel:html-reply", requestId, title, text: payload }, "*");
+          if (hostConnected && window.parent && window.parent !== window) {
+            const id = `msg-${Date.now()}-${++rpcSeq}`;
+            const resp = await new Promise((resolve) => {
+              pending.set(id, resolve);
+              window.parent.postMessage(
+                {
+                  jsonrpc: "2.0",
+                  id,
+                  method: "ui/message",
+                  params: { role: "user", title, content: [{ type: "text", text: payload }] },
+                },
+                "*",
+              );
             });
+            if (resp && !resp.error) {
+              const res = resp.result || {};
+              const status = res.status || (res.accepted === false || res.isError ? "unavailable" : "sent");
+              if (status !== "unavailable") return { ok: res.accepted !== false, status };
+            }
           }
           try {
             await navigator.clipboard.writeText(payload);
@@ -200,7 +251,7 @@ Mix **Mermaid** (re-rendered dynamically on theme changes) for graph-shaped depe
         await mermaid.run({ nodes: blocks });
       }
       renderMermaid();
-      window.addEventListener("lumzel:theme-change", renderMermaid);
+      window.addEventListener("mcp-theme-change", renderMermaid);
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderMermaid);
     </script>
   </body>

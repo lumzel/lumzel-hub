@@ -115,12 +115,9 @@ function expandSkill(command: string): string {
 }
 ```
 
-- For a visual UI, layout, state comparison, or concept too dense for Mermaid, write one self-contained, offline-capable HTML file following Lumzel's visual style and live light/dark theme contract:
-  - Include `<meta name="color-scheme" content="light dark" />` and `<meta name="lumzel-theme" content="auto" />` in `<head>`.
-  - Define light and dark fallbacks (`:root`, `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ... } }`, and `:root[data-theme="dark"]`) using Lumzel's semantic CSS tokens (`--shell`, `--canvas`, `--surface`, `--surface-hover`, `--surface-selected`, `--border`, `--border-strong`, `--fg`, `--muted`, `--faint`, `--primary`, `--primary-fg`, `--brand`, `--brand-soft`, `--done`, `--gate`, `--changed`, `--drift`). Never hardcode `#fff`, `#000`, or single-theme hex colors on backgrounds, cards, borders, prose, or inline SVGs (`currentColor` / `var(--...)` only); derive soft tints with `color-mix(in srgb, var(--brand) 14%, transparent)`.
-  - Keep typography crisp with Inter / system sans for UI and Geist Mono / monospace for identifiers; avoid external CDN fonts or scripts when pure CSS/inline SVG suffices. If using Mermaid, store raw source in `data-mermaid-src` and re-render on `lumzel:theme-change` and `prefers-color-scheme` changes.
-  - When the visual presents choices or follow-up actions, include a lightweight `lumzel:html-reply` postMessage bridge (`lumzel:preview-ping` → `lumzel:preview-host-ready` → `lumzel:html-reply`, with clipboard fallback outside Lumzel).
-  - Show the file in Lumzel's built-in file preview (`preview_open`) instead of invoking `open` or launching an external browser.
+- For a visual UI, layout, state comparison, or concept too dense for Mermaid, render a compact inline card via `render({ html })` or write one self-contained HTML file and open it in Lumzel's built-in file preview (`preview_open`) following Lumzel's global HTML Surface contract (`guide(topic: "html-surface")`):
+  - Style exclusively with Lumzel semantic CSS tokens (`var(--canvas)`, `var(--surface)`, `var(--fg)`, `var(--muted)`, `var(--border)`, `var(--brand)`, `var(--done)`, `var(--gate)`, `var(--drift)`, `color-mix()`) and `currentColor` / `var(--...)` in inline SVGs — never hardcoded single-theme hex colors.
+  - For standalone `.html` files opened via `preview_open`, include `<meta name="color-scheme" content="light dark" />`, `<meta name="lumzel-theme" content="auto" />`, and the `:root` light/dark fallback tokens from `guide(topic: "html-surface")`; use `window.__lumzelMcpApp?.sendMessage(text, { title })` when presenting interactive choices.
 
 ### guidance
 
