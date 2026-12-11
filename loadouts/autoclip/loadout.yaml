@@ -1,0 +1,47 @@
+id: autoclip
+name: AutoClip Video Clipper
+icon: ✂️
+category: Media
+description: 'Local-first AI long-video clipper powered by AutoClip (zhouxiaoka/autoclip): speaker-tracked 9:16 vertical reframing, dynamic captions, 36+ templates with 3D depth, covers, post copy, ZIP release kits, AI style cloner skill, and zero-install uvx autoclip-mcp server.'
+i18n:
+  en:
+    name: AutoClip Video Clipper
+    description: 'Local-first AI long-video clipper powered by AutoClip (zhouxiaoka/autoclip): speaker-tracked 9:16 vertical reframing, dynamic captions, 36+ templates with 3D depth, covers, post copy, ZIP release kits, AI style cloner skill, and zero-install uvx autoclip-mcp server.'
+  zh-CN:
+    name: AutoClip AI 长视频切片
+    description: '本地优先的 AI 长视频自动切条套件（zhouxiaoka/autoclip）：支持说话人追踪 9:16 竖屏裁切、动态字幕、36+ 款成片模板（含本地 3D 景深）、封面与发布文案生成、ZIP 发布包、爆款样式克隆 Skill，以及开箱即用的 uvx autoclip-mcp 服务。'
+author: zhouxiaoka
+homepage: https://github.com/zhouxiaoka/autoclip
+skills:
+- autoclip
+- template-cloner
+agents: {}
+mcp:
+- autoclip
+hooks: []
+rules: []
+plugins: []
+env:
+  AUTOCLIP_DATA_DIR: ''
+env_schema:
+  AUTOCLIP_API_KEY:
+    label: AutoClip Model API Key (Optional)
+    description: Optional LLM API key for AutoClip MCP/CLI. Omit when using zero-API-key mode (prepare_media + render_from_plan), AutoClip desktop settings, or local Ollama/LM Studio.
+    placeholder: sk-...
+    required: false
+    secret: true
+    i18n:
+      zh-CN:
+        label: AutoClip 模型 API Key（可选）
+        description: 可选的大模型 API Key，供 AutoClip MCP/CLI 使用；若使用零 API Key 链路（prepare_media + render_from_plan）、桌面端已保存配置或本地 Ollama/LM Studio，可留空。
+  AUTOCLIP_DATA_DIR:
+    label: AutoClip Data Directory (Optional)
+    description: Optional custom data directory for projects, outputs, and templates (defaults to the OS AutoClip app data directory).
+    placeholder: ~/Library/Application Support/AutoClip
+    default: ''
+    required: false
+    i18n:
+      zh-CN:
+        label: AutoClip 数据目录（可选）
+        description: 可选自定义项目、成片与模板数据目录；留空时默认与 AutoClip 桌面应用共享系统数据目录。
+        placeholder: ~/Library/Application Support/AutoClip

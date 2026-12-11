@@ -1,0 +1,9 @@
+{
+  "command": "uvx",
+  "args": [
+    "autoclip-mcp"
+  ],
+  "env": {
+    "AUTOCLIP_API_KEY": "${env:AUTOCLIP_API_KEY}"
+  }
+}

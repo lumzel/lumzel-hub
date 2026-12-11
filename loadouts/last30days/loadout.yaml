@@ -1,0 +1,135 @@
+id: last30days
+name: Last30Days Trend Researcher
+icon: 📰
+category: Research
+description: 'Multi-platform last-30-days social, community, and competitive intelligence engine (mvanhorn/last30days-skill): zero-config Reddit, Hacker News, GitHub, Polymarket, YouTube/Podcasts, company patents & careers pages, plus optional X, TikTok, Instagram, Bluesky, Brave, Perplexity & OpenRouter sources.'
+i18n:
+  en:
+    name: Last30Days Trend Researcher
+    description: 'Multi-platform last-30-days social, community, and competitive intelligence engine (mvanhorn/last30days-skill): zero-config Reddit, Hacker News, GitHub, Polymarket, YouTube/Podcasts, company patents & careers pages, plus optional X, TikTok, Instagram, Bluesky, Brave, Perplexity & OpenRouter sources.'
+  zh-CN:
+    name: Last30Days 近30天热点研究员
+    description: '近 30 天跨平台社媒与社区热点研究引擎（mvanhorn/last30days-skill）：零配置开箱支持 Reddit、Hacker News、GitHub、Polymarket、YouTube/播客、公司专利与招聘信号，并可选扩展 X、TikTok、Instagram、Bluesky、Brave、Perplexity 与 OpenRouter 数据源。'
+author: Matt Van Horn (mvanhorn)
+homepage: https://github.com/mvanhorn/last30days-skill
+skills:
+- last30days
+agents: {}
+mcp: []
+hooks: []
+rules: []
+plugins: []
+env:
+  LAST30DAYS_MEMORY_DIR: ''
+env_schema:
+  SCRAPECREATORS_API_KEY:
+    label: ScrapeCreators API Key (Optional)
+    description: Optional ScrapeCreators key (10K free calls) enabling TikTok, Instagram, Threads, Pinterest, LinkedIn, Meta Ads, and Reddit/YouTube backfill. Zero-config core sources work without it.
+    placeholder: sc_...
+    required: false
+    secret: true
+    i18n:
+      zh-CN:
+        label: ScrapeCreators API Key（可选）
+        description: 可选的 ScrapeCreators 密钥（含 10K 免费额度），用于解锁 TikTok、Instagram、Threads、Pinterest、LinkedIn、Meta Ads 及 Reddit/YouTube 补采；不填也可开箱使用零配置核心源。
+  BRAVE_API_KEY:
+    label: Brave Search API Key (Optional)
+    description: Optional Brave Search API key for web search supplements and entity auto-resolution.
+    placeholder: BSA...
+    required: false
+    secret: true
+    i18n:
+      zh-CN:
+        label: Brave Search API Key（可选）
+        description: 可选的 Brave Search API 密钥，用于网页补充检索与实体自动解析。
+  OPENROUTER_API_KEY:
+    label: OpenRouter API Key (Optional)
+    description: Optional OpenRouter API key used for Perplexity Sonar fallback and deep-research synthesis.
+    placeholder: sk-or-...
+    required: false
+    secret: true
+    i18n:
+      zh-CN:
+        label: OpenRouter API Key（可选）
+        description: 可选的 OpenRouter 密钥，用于 Perplexity Sonar 回退与深度研究综合。
+  PERPLEXITY_API_KEY:
+    label: Perplexity API Key (Optional)
+    description: Optional direct Perplexity API key for Search/Agent API and --deep-research mode.
+    placeholder: pplx-...
+    required: false
+    secret: true
+    i18n:
+      zh-CN:
+        label: Perplexity API Key（可选）
+        description: 可选的 Perplexity 直连密钥，用于 Search/Agent API 与 --deep-research 模式。
+  X_BEARER_TOKEN:
+    label: X / Twitter Bearer Token (Optional)
+    description: Optional official X API v2 app-only bearer token for X/Twitter search.
+    placeholder: AAAA...
+    required: false
+    secret: true
+    i18n:
+      zh-CN:
+        label: X / Twitter Bearer Token（可选）
+        description: 可选的官方 X API v2 令牌，用于检索 X/Twitter 帖子。
+  XAI_API_KEY:
+    label: xAI API Key (Optional)
+    description: Optional xAI API key for X/Twitter search backend.
+    placeholder: xai-...
+    required: false
+    secret: true
+    i18n:
+      zh-CN:
+        label: xAI API Key（可选）
+        description: 可选的 xAI 密钥，用作 X/Twitter 检索后端。
+  OPENAI_API_KEY:
+    label: OpenAI API Key (Optional)
+    description: Optional OpenAI API key for legacy Reddit fallback or audio transcription.
+    placeholder: sk-...
+    required: false
+    secret: true
+    i18n:
+      zh-CN:
+        label: OpenAI API Key（可选）
+        description: 可选的 OpenAI 密钥，用于旧版 Reddit 回退或音视频转写。
+  BSKY_HANDLE:
+    label: Bluesky Handle (Optional)
+    description: Optional Bluesky handle (e.g. you.bsky.social) paired with BSKY_APP_PASSWORD for AT Protocol search.
+    placeholder: you.bsky.social
+    required: false
+    i18n:
+      zh-CN:
+        label: Bluesky 账号（可选）
+        description: 可选的 Bluesky Handle（如 you.bsky.social），与 BSKY_APP_PASSWORD 搭配用于 Bluesky 检索。
+        placeholder: you.bsky.social
+  BSKY_APP_PASSWORD:
+    label: Bluesky App Password (Optional)
+    description: Optional Bluesky app password paired with BSKY_HANDLE.
+    placeholder: xxxx-xxxx-xxxx-xxxx
+    required: false
+    secret: true
+    i18n:
+      zh-CN:
+        label: Bluesky 应用密码（可选）
+        description: 可选的 Bluesky App Password，与 BSKY_HANDLE 搭配使用。
+  GITHUB_TOKEN:
+    label: GitHub Token (Optional)
+    description: Optional GitHub personal access token for higher GitHub API rate limits (public REST works keyless).
+    placeholder: ghp_...
+    required: false
+    secret: true
+    i18n:
+      zh-CN:
+        label: GitHub Token（可选）
+        description: 可选的 GitHub 令牌，用于提升 GitHub API 速率限制（无密钥也可访问公开 REST 接口）。
+  LAST30DAYS_MEMORY_DIR:
+    label: Saved Briefs Directory (Optional)
+    description: Optional directory where raw research logs and HTML/Markdown briefs are saved (defaults to ~/Documents/Last30Days).
+    placeholder: ~/Documents/Last30Days
+    default: ''
+    required: false
+    i18n:
+      zh-CN:
+        label: 简报保存目录（可选）
+        description: 可选指定原始调研日志与 HTML/Markdown 简报的保存目录（留空默认 ~/Documents/Last30Days）。
+        placeholder: ~/Documents/Last30Days

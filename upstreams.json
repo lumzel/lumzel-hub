@@ -1545,6 +1545,60 @@
       "preserve": [
         "AGENTS.md"
       ]
+    },
+    {
+      "id": "autoclip",
+      "mode": "curated",
+      "keepSkillOrder": true,
+      "skills": [
+        {
+          "name": "autoclip",
+          "repo": "zhouxiaoka/autoclip",
+          "path": "skills/autoclip"
+        },
+        {
+          "name": "template-cloner",
+          "repo": "zhouxiaoka/autoclip",
+          "path": "skills/template-cloner"
+        }
+      ],
+      "license": {
+        "repo": "zhouxiaoka/autoclip",
+        "source": "LICENSE"
+      },
+      "env": {
+        "AUTOCLIP_DATA_DIR": ""
+      },
+      "preserve": [
+        "AGENTS.md",
+        "mcp"
+      ]
+    },
+    {
+      "id": "last30days",
+      "mode": "curated",
+      "keepSkillOrder": true,
+      "skills": [
+        {
+          "name": "last30days",
+          "repo": "mvanhorn/last30days-skill",
+          "skillFile": "skills/last30days/SKILL.md",
+          "extraDirs": {
+            "references": "skills/last30days/references",
+            "scripts": "skills/last30days/scripts"
+          }
+        }
+      ],
+      "license": {
+        "repo": "mvanhorn/last30days-skill",
+        "source": "LICENSE"
+      },
+      "env": {
+        "LAST30DAYS_MEMORY_DIR": ""
+      },
+      "preserve": [
+        "AGENTS.md"
+      ]
     }
   ],
   "repos": {
@@ -1698,7 +1752,7 @@
     },
     "mvanhorn/last30days-skill": {
       "branch": "main",
-      "sha": "a854f3bcb2c4344d7498426d653378510f8b253a"
+      "sha": "46bf714b8518c62d0b34a63a703e332022dc89e2"
     },
     "Thysrael/Horizon": {
       "branch": "main",
@@ -1779,6 +1833,10 @@
     "heygen-com/hyperframes": {
       "branch": "main",
       "sha": "0f0263712d4f5318db251eb34461d4d13033dcd5"
+    },
+    "zhouxiaoka/autoclip": {
+      "branch": "main",
+      "sha": "bdf66b91ca5220fad73c643215dc3f18a4846fe7"
     }
   }
 }

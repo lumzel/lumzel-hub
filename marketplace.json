@@ -936,6 +936,57 @@
       },
       "source": "./loadouts/hyperframes",
       "version": "2.0.0"
+    },
+    {
+      "id": "autoclip",
+      "name": "AutoClip Video Clipper",
+      "icon": "✂️",
+      "description": "Local-first AI long-video clipper powered by AutoClip (zhouxiaoka/autoclip): speaker-tracked 9:16 vertical reframing, dynamic captions, 36+ templates with 3D depth, covers, post copy, ZIP release kits, AI style cloner skill, and zero-install uvx autoclip-mcp server.",
+      "i18n": {
+        "en": {
+          "name": "AutoClip Video Clipper",
+          "description": "Local-first AI long-video clipper powered by AutoClip (zhouxiaoka/autoclip): speaker-tracked 9:16 vertical reframing, dynamic captions, 36+ templates with 3D depth, covers, post copy, ZIP release kits, AI style cloner skill, and zero-install uvx autoclip-mcp server."
+        },
+        "zh-CN": {
+          "name": "AutoClip AI 长视频切片",
+          "description": "本地优先的 AI 长视频自动切条套件（zhouxiaoka/autoclip）：支持说话人追踪 9:16 竖屏裁切、动态字幕、36+ 款成片模板（含本地 3D 景深）、封面与发布文案生成、ZIP 发布包、爆款样式克隆 Skill，以及开箱即用的 uvx autoclip-mcp 服务。"
+        }
+      },
+      "category": "Media",
+      "author": "zhouxiaoka",
+      "homepage": "https://github.com/zhouxiaoka/autoclip",
+      "counts": {
+        "skills": 2,
+        "mcp": 1,
+        "env": 2
+      },
+      "source": "./loadouts/autoclip",
+      "version": "1.0.0"
+    },
+    {
+      "id": "last30days",
+      "name": "Last30Days Trend Researcher",
+      "icon": "📰",
+      "description": "Multi-platform last-30-days social, community, and competitive intelligence engine (mvanhorn/last30days-skill): zero-config Reddit, Hacker News, GitHub, Polymarket, YouTube/Podcasts, company patents & careers pages, plus optional X, TikTok, Instagram, Bluesky, Brave, Perplexity & OpenRouter sources.",
+      "i18n": {
+        "en": {
+          "name": "Last30Days Trend Researcher",
+          "description": "Multi-platform last-30-days social, community, and competitive intelligence engine (mvanhorn/last30days-skill): zero-config Reddit, Hacker News, GitHub, Polymarket, YouTube/Podcasts, company patents & careers pages, plus optional X, TikTok, Instagram, Bluesky, Brave, Perplexity & OpenRouter sources."
+        },
+        "zh-CN": {
+          "name": "Last30Days 近30天热点研究员",
+          "description": "近 30 天跨平台社媒与社区热点研究引擎（mvanhorn/last30days-skill）：零配置开箱支持 Reddit、Hacker News、GitHub、Polymarket、YouTube/播客、公司专利与招聘信号，并可选扩展 X、TikTok、Instagram、Bluesky、Brave、Perplexity 与 OpenRouter 数据源。"
+        }
+      },
+      "category": "Research",
+      "author": "Matt Van Horn (mvanhorn)",
+      "homepage": "https://github.com/mvanhorn/last30days-skill",
+      "counts": {
+        "skills": 1,
+        "env": 11
+      },
+      "source": "./loadouts/last30days",
+      "version": "1.0.0"
     }
   ],
   "decks": [
