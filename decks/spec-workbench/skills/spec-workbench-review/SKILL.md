@@ -18,6 +18,8 @@ Do **not** generate any `docs/results/` HTML file. Return the structured review 
 ## Steps
 
 1. Spawn the `spec-workbench-reviewer` subagent with the exact scope (Feature or Ticket):
+   - If supplied, pass the current test baseline as reference data. Trace each applicable case ID to an observable result and challenge it with a counterexample. Separate missing tests from behavior defects and unresolved product decisions. Preserve the required report format.
+   - Pass the original requirements and approved changes when available. Require one observation per in-scope step. For UI steps pair reference and actual screenshots under matching conditions. Report absent required evidence and unapproved scope changes as unresolved. Preserve existing nonvisual checks. Separate suggestions from blockers.
    - Instruct it to check:
      - **Design / Ticket compliance**: each delivered Node matches its spec, `data-doc-links` and `done-when` criteria, edge/error paths, and tests at public seams.
      - **Code diff**: group hunks by Node (`lumzel:<doc-id>#<node-id>` or `data-doc-links`), ranking findings `blocker`, `major`, `minor` with `file:line`, cause, and fix.

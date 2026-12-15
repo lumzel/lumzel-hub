@@ -9,6 +9,7 @@ You orchestrate; subagents read and write. Keep your own context to their short 
 1. Spawn the `spec-workbench-writer` subagent with this brief:
    > Synthesize `docs/features/<id>/design.html` from its settled `decisions` block. Do not interview. Fill these blocks in order, skipping any that do not apply:
    > - `kpi`: scope at a glance (Nodes, endpoints, tables, risks)
+   > - Record the original goal, in-scope behavior, exclusions, required evidence and exit conditions. Map each source requirement to a stable Node. For UI requirements link the reference screenshot and the action it illustrates when available. Flag missing required references. Keep unapproved changes open, including omissions and proposed substitutions. Record who accepted each change and which checks it affects.
    > - `flow`: the user-facing path, with `data-doc-gate` on human checkpoints
    > - `architecture`: modules and edges; new modules `data-doc-status="planned"`, touched ones `"changed"`
    > - `sequence`: the one interaction that is hardest to get right

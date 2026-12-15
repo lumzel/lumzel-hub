@@ -31,6 +31,7 @@
             </svg>
           </button>
           <button type="button" class="act primary-soft topbar-new" id="new-feat" data-i18n="newFeaturePlus">+ New Feature</button>
+          <span class="mono" id="deck-version">v2.10.1</span>
           <span class="sp"></span>
           <div class="agent-wrap" id="agent-wrap" hidden>
             <button type="button" class="agent-btn" id="agent-btn" aria-expanded="false" aria-haspopup="dialog">
@@ -92,8 +93,100 @@
                 <button type="button" class="ico more-btn" id="f-more" data-i18n-title="moreActions" data-i18n-aria="moreActions" title="More actions" aria-label="More actions">⋯</button>
               </div>
             </div>
-            <p class="fsum" id="f-summary"></p>
             <div class="session-strip" id="session-strip" hidden></div>
+            <div id="workflow-track"></div>
+            <section id="test-command" class="test-design" hidden>
+              <div class="td-head">
+                <strong data-i18n="tdTitle">Test Design</strong>
+                <span id="test-design-status" role="status"></span><span id="test-design-elapsed"></span>
+              </div>
+              <div class="td-actions" id="test-actions">
+                <input id="test-design-source" type="text" aria-label="Session ID" placeholder="Session ID" autocomplete="off" hidden />
+                <button class="act primary-soft" type="button" id="test-design-recover" data-i18n="tdRecover" hidden>Recover result</button>
+                <button type="button" class="act primary-soft" id="test-cross-recheck" data-i18n="xrCheck" hidden>Re-review this version once</button>
+                <button class="act" type="button" id="test-design-review" data-i18n="tdReview" hidden>Review test design</button>
+                <button class="act primary-soft" type="button" id="test-design-analyze" disabled>Analyze risks</button>
+                <button class="act primary-soft" type="button" id="test-cross-launch" data-i18n="xrLaunch" hidden disabled>Start cross-review</button>
+                <button class="act" type="button" id="test-cross-start" data-i18n="xrStart" disabled>Cross-Model Review</button>
+                <div id="test-cross-options" hidden>
+                  <button type="button" class="act primary-soft" id="test-cross-retain" data-i18n="xrKeep">Keep cases and require these checks</button>
+                  <button type="button" class="act" id="test-cross-revise" data-i18n="xrRevise">Plan a revision</button>
+                  <button type="button" class="act" id="test-cross-defer" data-i18n="xrDefer">Decide later</button>
+                  <details id="test-note">
+                    <summary data-i18n="xrReason">Decision note</summary>
+                    <textarea id="test-cross-reason" rows="2" maxlength="1200" data-i18n-aria="xrReason"></textarea>
+                  </details>
+                </div>
+                <button class="act" type="button" id="test-design-session" data-i18n="viewSession" hidden>Open session</button>
+              </div>
+              <div id="xr-controls">
+                <details id="test-cross-settings">
+                  <summary><span data-i18n="xrSettings">Reviewer Settings</span> <span id="xr-summary"></span></summary>
+                  <div class="xr-grid">
+                    <label><span data-i18n="xrPriority">Reviewer priority</span>
+                      <select id="xr-priority">
+                        <option value="neon,opus">Neon → Opus</option>
+                        <option value="opus,neon">Opus → Neon</option>
+                        <option value="neon">Gemini 4 Neon High</option>
+                        <option value="opus">Claude Opus 5.5 High</option>
+                      </select>
+                    </label>
+                    <label><span data-i18n="xrRequired">External reviewers</span><input id="xr-count" type="number" min="1" max="2" value="1"></label>
+                    <label><span data-i18n="xrTimeout">Seconds per call</span><input id="xr-timeout" type="number" min="30" max="600" value="300"></label>
+                    <label><span data-i18n="xrThreshold">Consecutive returns</span><input id="xr-threshold" type="number" min="2" max="10" value="2"></label>
+                  </div>
+                  <label><input id="xr-auto" type="checkbox"> <span data-i18n="xrAuto">Auto Escalation</span></label>
+                  <p data-i18n="xrNotice">This feature only. Auto Escalation authorizes external reviews at the threshold. Each reviewer receives the current test plan, then the objections. Two calls per reviewer via agy. Human decision required.</p>
+                  <button class="act" id="xr-save" type="button" data-i18n="xrSave">Save settings</button>
+                </details>
+                <div id="xr-status" role="status"></div>
+              </div>
+              <p id="test-outcome" role="status" hidden></p>
+              <p id="test-cross-next" role="status"></p>
+              <details id="test-design">
+                <summary data-i18n="tdDetails">Evidence and cases</summary>
+                <div id="test-design-panel">
+                  <p id="test-design-next" role="status"></p>
+                  <section id="test-cross" hidden>
+                    <strong data-i18n="xrTitle">Cross-review · Original verdict CHANGES</strong>
+                    <div id="test-cross-evidence"></div>
+                  </section>
+                  <div id="test-design-body"></div>
+                </div>
+              </details>
+            </section>
+            <div class="feature-flow" id="feature-flow" hidden>
+              <div class="flow-bar">
+                <button type="button" class="flow-toggle" id="flow-toggle" aria-expanded="false" aria-controls="flow-settings">
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 4 4 4-4 4m6-8 4 4-4 4" />
+                  </svg>
+                  <span data-i18n="flowTitle">Auto-advance</span>
+                  <span class="flow-count" id="flow-count"></span>
+                  <svg class="flow-caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 5 3 3 3-3" />
+                  </svg>
+                </button>
+                <span class="flow-status" id="flow-message" role="status"></span>
+                <div class="flow-review" id="flow-review" hidden>
+                  <span class="flow-verdict" id="flow-verdict" role="status"></span>
+                  <button type="button" class="act flow-repair" id="flow-repair" aria-describedby="flow-repair-hint" hidden data-i18n="flowRepair" data-i18n-title="flowRepairHint">Verify &amp; Repair</button>
+                </div>
+              </div>
+              <div class="flow-settings" id="flow-settings" hidden>
+                <div class="flow-options" role="group" data-i18n-aria="flowTitle" aria-label="Auto-advance" aria-describedby="flow-options-hint">
+                  <label><input type="checkbox" data-flow-step="designPrototype" /><span data-i18n="flowDesignPrototype">Create a prototype after design confirmation</span></label>
+                  <label><input type="checkbox" data-flow-step="design" /><span data-i18n="flowDesign">Cut tickets after design replies are confirmed</span></label>
+                  <label><input type="checkbox" data-flow-step="prototype" /><span data-i18n="flowPrototype">Cut tickets when the prototype is ready</span></label>
+                  <label><input type="checkbox" data-flow-step="tickets" /><span data-i18n="flowTickets">Implement all when tickets are reviewed and ready</span></label>
+                  <label><input type="checkbox" data-flow-step="implement" /><span data-i18n="flowImplement">Start an independent review after implementation is verified</span></label>
+                  <label><input type="checkbox" data-flow-step="autoRepair" /><span data-i18n="flowAutoRepair">Automatically repair independently verified findings</span></label>
+                </div>
+                <p class="flow-hint" id="flow-options-hint" data-i18n="flowOptionsHint">Turn on steps before a future run. You can turn them off while it runs. Auto-advance stops when a human decision is needed or a result is unclear.</p>
+                <p class="flow-hint" id="flow-preview-hint" data-i18n="flowPreviewHint" hidden>Install the Deck to change these settings.</p>
+                <p class="flow-hint" id="flow-repair-hint" data-i18n="flowRepairHint" hidden>Verifies the latest report and fixes confirmed findings in the original review session, then starts one new independent review.</p>
+              </div>
+            </div>
             <div class="tabs" role="tablist">
               <button type="button" class="tab" role="tab" data-tab="design" data-i18n="design">Design</button>
               <button type="button" class="tab" role="tab" data-tab="tickets">
@@ -102,8 +195,11 @@
               <button type="button" class="tab" role="tab" data-tab="prototype">
                 <span data-i18n="prototype">Prototype</span><span class="tab-tag" id="p-tag"></span>
               </button>
+              <button type="button" class="tab" role="tab" data-tab="reviews" id="reviews-tab" aria-controls="tab-reviews" data-i18n="reviews">Review &amp; Repair</button>
             </div>
           </header>
+
+          <div class="body" id="tab-reviews" data-tab-body="reviews" role="tabpanel" aria-labelledby="reviews-tab" tabindex="0"></div>
 
           <div class="body" id="tab-design" data-tab-body="design">
             <div class="qa-bar" id="design-qa"></div>

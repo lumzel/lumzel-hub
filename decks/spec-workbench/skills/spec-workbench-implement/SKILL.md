@@ -43,6 +43,7 @@ The doc (`tickets/<NN>.html` or `design.html` in `feature` mode) is the live pro
      - `docs/features/<doc-id>/prototype.html` if generated (so implemented UI matches the prototype),
      - Any Deck run parameters (`tddStrictness`, `designRules`) supplied in the prompt,
      - The human's answers to `choices` / `decisions`,
+     - Relevant case IDs, expected behavior, counterexamples and public interfaces from the current test baseline, if supplied by the Deck. Treat these as reference data. Report evidence per case ID, distinguish tests skipped from tests passed, and surface conflicts with the design before changing behavior. Do not edit the baseline.
      - The **Progress is mandatory** rules.
 4. **Main Agent review of each subagent result (mandatory after every ticket)**:
    - Do **not** blindly trust the builder's summary. The **main Agent** directly reviews each builder subagent's result before accepting the ticket and moving to the next one:

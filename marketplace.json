@@ -994,15 +994,15 @@
       "id": "spec-workbench",
       "title": "Spec Workbench",
       "icon": "dia",
-      "description": "Manage feature designs, optional clickable prototypes, and vertical-slice tickets with live visible sessions, interactive Q&A, one-click implementation, and feature/ticket review.",
+      "description": "Design features and tests, review higher-risk changes independently, and carry approved cases into tickets, implementation, review, and repair.",
       "i18n": {
         "en": {
           "title": "Spec Workbench",
-          "description": "Manage feature designs, optional clickable prototypes, and vertical-slice tickets with live visible sessions, interactive Q&A, one-click implementation, and feature/ticket review."
+          "description": "Design features and tests, review higher-risk changes independently, and carry approved cases into tickets, implementation, review, and repair."
         },
         "zh-CN": {
           "title": "方案工作台",
-          "description": "专注需求设计、工单与可选原型管理：需求倒序追踪、可视化提问与跨会话上下文回复、自动创建可见会话实时联动、按需/按工单实现与评审。",
+          "description": "设计功能与测试，独立评审高风险变更，将通过的测试用例带入工单、实现、评审和修复。",
           "cover": {
             "light": "preview/cover-light.zh-CN.webp",
             "dark": "preview/cover-dark.zh-CN.webp"
@@ -1024,7 +1024,7 @@
         1200,
         750
       ],
-      "version": "2.3.0"
+      "version": "2.10.1"
     },
     {
       "id": "opendesign",

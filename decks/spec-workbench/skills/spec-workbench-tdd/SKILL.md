@@ -11,6 +11,8 @@ When the project has a `GLOSSARY.md`, read it so test names use the domain langu
 
 A **seam** is the public interface where you observe behavior without reaching inside. Before any test, list the seams you will test, one line each on what it catches and misses. Seams already named in `#tests` or Node `data-doc-note` of a confirmed `design.html` / ticket are pre-confirmed; if a required seam is still missing or unconfirmed, confirm it with the user first. Prefer existing seams and the highest one possible. No test at an unconfirmed seam.
 
+If a test baseline is supplied, use each relevant case ID to connect the rule, its counterexample and its observed result. Derive expected values independently from the confirmed behavior. Verify one case at a time, including what should change when a single condition is reversed. For a repair, explain why earlier tests missed the defect and which related paths need a regression check. Keep edits within the authorized scope.
+
 ## The loop
 
 One slice = one Node (or part of one).

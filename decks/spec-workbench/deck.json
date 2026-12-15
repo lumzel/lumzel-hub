@@ -3,15 +3,15 @@
   "title": "Spec Workbench",
   "icon": "dia",
   "category": "Workflow",
-  "description": "Manage feature designs, optional clickable prototypes, and vertical-slice tickets with live visible sessions, interactive Q&A, one-click implementation, and feature/ticket review.",
+  "description": "Design features and tests, review higher-risk changes independently, and carry approved cases into tickets, implementation, review, and repair.",
   "i18n": {
     "en": {
       "title": "Spec Workbench",
-      "description": "Manage feature designs, optional clickable prototypes, and vertical-slice tickets with live visible sessions, interactive Q&A, one-click implementation, and feature/ticket review."
+      "description": "Design features and tests, review higher-risk changes independently, and carry approved cases into tickets, implementation, review, and repair."
     },
     "zh-CN": {
       "title": "方案工作台",
-      "description": "专注需求设计、工单与可选原型管理：需求倒序追踪、可视化提问与跨会话上下文回复、自动创建可见会话实时联动、按需/按工单实现与评审。"
+      "description": "设计功能与测试，独立评审高风险变更，将通过的测试用例带入工单、实现、评审和修复。"
     }
   },
   "entry": "index.html",
@@ -45,7 +45,8 @@
       "docs/**"
     ],
     "exec": [
-      "rm"
+      "rm",
+      "agy"
     ]
   },
   "store": {
@@ -121,7 +122,104 @@
           "placeholder": "例如：优先垂直切片拆分；保持对外 API 向后兼容"
         }
       }
+    },
+    {
+      "key": "autoRepair",
+      "type": "boolean",
+      "label": "Auto Verify & Repair",
+      "description": "Allow automatic repairs after independent verification. Override in each feature’s flow settings.",
+      "default": false,
+      "i18n": {
+        "zh-CN": {
+          "label": "自动核实与修复",
+          "description": "独立核实后允许自动修复。可在各需求的流程设置中单独切换。"
+        }
+      }
+    },
+    {
+      "key": "maxRepairRounds",
+      "type": "select",
+      "label": "Max Repair Rounds",
+      "description": "Stop after the final re-review or two unsuccessful fixes of the same defect.",
+      "default": "3",
+      "options": [
+        {
+          "value": "1",
+          "label": "1",
+          "i18n": {
+            "zh-CN": {
+              "label": "1 轮"
+            }
+          }
+        },
+        {
+          "value": "2",
+          "label": "2",
+          "i18n": {
+            "zh-CN": {
+              "label": "2 轮"
+            }
+          }
+        },
+        {
+          "value": "3",
+          "label": "3",
+          "i18n": {
+            "zh-CN": {
+              "label": "3 轮"
+            }
+          }
+        }
+      ],
+      "i18n": {
+        "zh-CN": {
+          "label": "自动修复轮数上限",
+          "description": "最后一轮仍执行复审。同一缺陷连续两轮未改善则提前停止。"
+        }
+      }
+    },
+    {
+      "key": "reportLanguage",
+      "type": "select",
+      "label": "AI Report Language",
+      "description": "Choose the language of new test designs, reviews and repair reports. Interface labels and saved evidence stay unchanged.",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Follow interface",
+          "i18n": {
+            "zh-CN": {
+              "label": "跟随界面"
+            }
+          }
+        },
+        {
+          "value": "en",
+          "label": "English",
+          "i18n": {
+            "zh-CN": {
+              "label": "英文"
+            }
+          }
+        },
+        {
+          "value": "zh-Hant",
+          "label": "Traditional Chinese",
+          "i18n": {
+            "zh-CN": {
+              "label": "繁体中文"
+            }
+          }
+        }
+      ],
+      "i18n": {
+        "zh-CN": {
+          "label": "AI 报告语言",
+          "description": "设置新测试设计、评审和修复报告的语言。保留界面语言和已有证据。"
+        }
+      }
     }
   ],
-  "version": "2.3.0"
+  "version": "2.10.1"
 }

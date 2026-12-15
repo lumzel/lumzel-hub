@@ -33,8 +33,14 @@ import {
   SAMPLE_INDEX_EN,
   getSampleData,
 } from '../src/sample.js';
-import { extractDoc, lintDoc } from '../../../../apps/desktop/src/deck/docModel/html.js';
-import { buildTrace, ticketStatus } from '../../../../apps/desktop/src/deck/docModel/trace.js';
+// The public Hub checkout doesn't include the desktop application's document
+// model. Keep integration checks mandatory in a desktop checkout, including
+// when a module is broken or moved.
+const withDesktop = fs.existsSync(new URL('../../../../apps/desktop/', import.meta.url));
+const desktopTest = withDesktop ? test :
+  (name, fn) => test(name, {skip: 'Requires the Lumzel desktop document model'}, fn);
+const { extractDoc, lintDoc } = withDesktop ? await import('../../../../apps/desktop/src/deck/docModel/html.js') : {};
+const { buildTrace, ticketStatus } = withDesktop ? await import('../../../../apps/desktop/src/deck/docModel/trace.js') : {};
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DECK_DIR = path.resolve(HERE, '..');
@@ -86,7 +92,7 @@ test('parseTicketChoices extracts open choices from ticket scaffold', () => {
   );
 });
 
-test('applyDesignStatus marks feature done and reopens cleanly while passing lintDoc', () => {
+desktopTest('applyDesignStatus marks feature done and reopens cleanly while passing lintDoc', () => {
   const html = fs.readFileSync(
     path.join(DECK_DIR, 'sample/docs/features/invoice-cache/design.html'),
     'utf8',
@@ -126,7 +132,7 @@ test('applyDesignStatus marks feature done and reopens cleanly while passing lin
   assert.equal(extractDocCreatedAttr(doneWithIsoCreated), '2026-11-10T09:30:00Z');
 });
 
-test('applyTicketDone & syncDesignTicketItem keep ticketStatus and design checklist in sync', () => {
+desktopTest('applyTicketDone & syncDesignTicketItem keep ticketStatus and design checklist in sync', () => {
   const ticketPath = 'docs/features/invoice-cache/tickets/02-miss-load.html';
   const ticketHtml = fs.readFileSync(path.join(DECK_DIR, 'sample', ticketPath), 'utf8');
   const designHtml = fs.readFileSync(
@@ -404,7 +410,7 @@ function assertSampleBundleParity(sampleIndex, sampleDocs, sampleRootRel) {
   );
 }
 
-test('SAMPLE_DOCS & SAMPLE_DOCS_EN match sample files on disk, pass lintDoc, and derive matching buildTrace', () => {
+desktopTest('SAMPLE_DOCS & SAMPLE_DOCS_EN match sample files on disk, pass lintDoc, and derive matching buildTrace', () => {
   assertSampleBundleParity(SAMPLE_INDEX, SAMPLE_DOCS, 'sample');
   assertSampleBundleParity(SAMPLE_INDEX_EN, SAMPLE_DOCS_EN, 'sample/en');
 
@@ -421,7 +427,7 @@ test('SAMPLE_DOCS & SAMPLE_DOCS_EN match sample files on disk, pass lintDoc, and
   assert.equal(getSampleData('zh-CN').index, SAMPLE_INDEX);
 });
 
-test('removeDesignTicketItem removes ticket row, cleans blockers and links, and passes lintDoc', () => {
+desktopTest('removeDesignTicketItem removes ticket row, cleans blockers and links, and passes lintDoc', () => {
   const designHtml = fs.readFileSync(
     path.join(DECK_DIR, 'sample/docs/features/invoice-cache/design.html'),
     'utf8',
@@ -467,7 +473,7 @@ test('deriveFeatureTitle and generateFeatureId handle brief-only creation', () =
   assert.equal(isFallbackFeatureId('sae-logging-spec'), false);
 });
 
-test('extractDocPendingIdAttr & reconcilePendingFeatureMatches migrate semantic IDs cleanly and pass lintDoc', () => {
+desktopTest('extractDocPendingIdAttr & reconcilePendingFeatureMatches migrate semantic IDs cleanly and pass lintDoc', () => {
   const scaffoldHtml = fs.readFileSync(
     path.join(DECK_DIR, 'skills/spec-workbench-html/scaffolds/design.html'),
     'utf8',

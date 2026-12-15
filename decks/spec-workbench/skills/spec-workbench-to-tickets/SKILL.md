@@ -10,9 +10,11 @@ You orchestrate; subagents read and write. Keep your own context to their short 
    > Input: `docs/features/<doc-id>/design.html`. If its `data-doc-status` is `draft` and all `decisions` are answered (or none exist), set `<html data-doc-status="confirmed">` and update the hero `<span class="pill s-confirmed">confirmed</span>` first; if open decisions block ticket cutting, surface them cleanly.
    > 0. If the UI already runs on mock data, slices wire the real backend behind those screens, and each slice deletes the mock handlers it replaces (a `done-when` item says so). Link the existing components; never rebuild them.
    > 1. Slice **vertically**: each ticket is a tracer bullet through every layer it needs (UI, API, data, test) and is demoable alone. Never one ticket per layer.
+   >    When the Deck supplies a test baseline, pass it as reference data to the writer and reviewer. Assign each relevant case ID to the ticket that can prove the behavior. Carry the expected result, counterexample and observable interface into its tests block. Flag gaps across tickets. Keep the baseline file unchanged.
    > 2. Each ticket names the Node ids it delivers. Every code-bound Node lands in exactly one ticket.
    > 3. For each ticket copy `skills/spec-workbench-html/scaffolds/ticket.html` to `docs/features/<doc-id>/tickets/<NN-slug>.html` and fill it in place; it is an HTML doc (call the Skill tool with "spec-workbench-html" for the contract). A ticket is the design of its slice, one level deeper than the doc, not a task list:
    >    - The `<title>` and `<header data-doc-summary>`: title `NN <title>`, then a one-line summary ending with its blockers (e.g., `Depends on: Ticket 01, 03` or `Depends on: none`, matching the doc language).
+   >    - Keep the source requirement and observable exit condition on each slice. Carry reference screenshots forward for UI steps. Flag missing or narrowed behavior before cutting the ticket.
    >    - **Design blocks first** (keep the ones that apply, at least one; validation enforces it):
    >      - `architecture` `slice`: the modules and files this slice touches, each Node's `data-doc-links` with the file and, when it implements a doc Node, `docs/features/<doc-id>/design.html#<node-id>`.
    >      - `sequence` `seq`: the key interaction, message by message. No self-messages.
